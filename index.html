@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1917" />
+    
+    <!-- iOS Specific -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Napoleon" />
+    
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2362/2362678.png" />
+    
+    <title>Napoleon's Ulcer</title>
+    
+    <!-- Using Tailwind CDN for simplicity in this standalone setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap');
+      
+      html, body {
+        height: 100%;
+        overflow: hidden;
+        background-color: #1c1917;
+      }
+
+      body {
+        font-family: 'Lato', sans-serif;
+        touch-action: manipulation;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      h1, h2, h3, h4, h5, h6, .serif-font {
+        font-family: 'Cinzel', serif;
+      }
+      
+      .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .scrollbar-thin::-webkit-scrollbar-track {
+        background: #292524;
+      }
+      .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: #57534e;
+        border-radius: 3px;
+      }
+      .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background: #78716c;
+      }
+
+      /* Animations */
+      @keyframes shake {
+        0%, 100% { transform: translate(0, 0) rotate(0); }
+        20% { transform: translate(-4px, 1px) rotate(-5deg); filter: brightness(2) sepia(1) saturate(5) hue-rotate(-50deg); }
+        40% { transform: translate(4px, -1px) rotate(5deg); }
+        60% { transform: translate(-2px, 2px) rotate(0); filter: brightness(2) sepia(1) saturate(5) hue-rotate(-50deg); }
+        80% { transform: translate(2px, -1px) rotate(-2deg); }
+      }
+      .animate-shake {
+        animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+      }
+
+      @keyframes smoke-puff {
+        0% { opacity: 0.8; transform: scale(0.5) translateY(0) rotate(0deg); }
+        100% { opacity: 0; transform: scale(3) translateY(-30px) rotate(45deg); }
+      }
+      .animate-smoke {
+        animation: smoke-puff 0.8s ease-out forwards;
+      }
+
+      @keyframes blood-splat {
+        0% { opacity: 0.8; transform: scale(0.2); }
+        50% { opacity: 0.8; transform: scale(1.2); }
+        100% { opacity: 0; transform: scale(1.5); }
+      }
+      .animate-blood {
+        animation: blood-splat 0.6s ease-out forwards;
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.5s ease-out forwards;
+      }
+
+      @keyframes pulse-slow {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.1); }
+      }
+      .animate-pulse-slow {
+        animation: pulse-slow 3s infinite;
+      }
+
+      @keyframes bounce-short {
+        0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+        50% { transform: translate(-50%, -50%) translateY(-10px); }
+      }
+      .animate-bounce-short {
+        animation: bounce-short 1s infinite;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.3",
+    "path": "https://esm.sh/path@^0.12.7"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
